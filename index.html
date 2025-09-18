@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemedicine Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span class="logo-text" data-translate="app_name">Telemedicine</span>
+                </div>
+                <nav class="nav-menu">
+                    <button class="nav-btn" onclick="showSection('home')" data-translate="home">Home</button>
+                    <button class="nav-btn" onclick="showSection('emergency')" data-translate="emergency">Emergency</button>
+                    <div class="language-switcher">
+                        <button class="btn btn--sm" onclick="switchLanguage('en')" id="lang-en">EN</button>
+                        <button class="btn btn--sm" onclick="switchLanguage('pa')" id="lang-pa">ਪੰ</button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h1 class="hero-title" data-translate="welcome">Welcome to Nabha Telemedicine Platform</h1>
+                        <p class="hero-subtitle" data-translate="hero_subtitle">Quality healthcare accessible to all 173 villages in Nabha region</p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number">11/23</div>
+                                <div class="stat-label" data-translate="doctors_available">Doctors Available</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">173</div>
+                                <div class="stat-label" data-translate="villages_served">Villages Served</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label" data-translate="emergency_support">Emergency Support</div>
+                            </div>
+                        </div>
+
+                        <div class="user-type-selection">
+                            <h2 data-translate="choose_role">Choose Your Role</h2>
+                            <div class="role-cards">
+                                <div class="role-card" onclick="selectRole('patient')">
+                                    <i class="fas fa-user-injured"></i>
+                                    <h3 data-translate="patient">Patient</h3>
+                                    <p data-translate="patient_desc">Book consultations, check records</p>
+                                </div>
+                                <div class="role-card" onclick="selectRole('doctor')">
+                                    <i class="fas fa-user-md"></i>
+                                    <h3 data-translate="doctor">Doctor</h3>
+                                    <p data-translate="doctor_desc">Manage consultations, patients</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Patient Login/Register -->
+        <section id="patient-auth" class="section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2 data-translate="patient_login">Patient Login</h2>
+                            <form id="patient-login-form">
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="mobile_number">Mobile Number</label>
+                                    <input type="tel" class="form-control" id="patient-mobile" placeholder="+91 98765 43210" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="password">Password</label>
+                                    <input type="password" class="form-control" id="patient-password" required>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width" data-translate="login">Login</button>
+                            </form>
+                            <div class="auth-footer">
+                                <p data-translate="new_patient">New patient? <a href="#" onclick="showRegisterForm()" data-translate="register_here">Register here</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Patient Dashboard -->
+        <section id="patient-dashboard" class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 data-translate="patient_dashboard">Patient Dashboard</h1>
+                    <div class="user-info">
+                        <span data-translate="welcome_back">Welcome back, </span><span id="patient-name">Rajesh Kumar</span>
+                        <button class="btn btn--sm btn--outline" onclick="logout()" data-translate="logout">Logout</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card dashboard-card" onclick="showSection('book-consultation')">
+                        <div class="card__body">
+                            <i class="fas fa-calendar-plus card-icon"></i>
+                            <h3 data-translate="book_consultation">Book Consultation</h3>
+                            <p data-translate="book_consultation_desc">Schedule appointment with doctors</p>
+                        </div>
+                    </div>
+
+                    <div class="card dashboard-card" onclick="showSection('health-records')">
+                        <div class="card__body">
+                            <i class="fas fa-file-medical card-icon"></i>
+                            <h3 data-translate="health_records">Health Records</h3>
+                            <p data-translate="health_records_desc">View your medical history</p>
+                        </div>
+                    </div>
+
+                    <div class="card dashboard-card" onclick="showSection('medicine-checker')">
+                        <div class="card__body">
+                            <i class="fas fa-pills card-icon"></i>
+                            <h3 data-translate="medicine_checker">Medicine Availability</h3>
+                            <p data-translate="medicine_checker_desc">Check medicine stock in pharmacies</p>
+                        </div>
+                    </div>
+
+                    <div class="card dashboard-card" onclick="showSection('symptom-checker')">
+                        <div class="card__body">
+                            <i class="fas fa-stethoscope card-icon"></i>
+                            <h3 data-translate="symptom_checker">Symptom Checker</h3>
+                            <p data-translate="symptom_checker_desc">AI-powered preliminary diagnosis</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="offline-indicator" id="offline-indicator">
+                    <i class="fas fa-wifi"></i>
+                    <span data-translate="offline_mode">Offline Mode - Limited features available</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Book Consultation -->
+        <section id="book-consultation" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <button class="btn btn--outline" onclick="showSection('patient-dashboard')">
+                        <i class="fas fa-arrow-left"></i> <span data-translate="back">Back</span>
+                    </button>
+                    <h1 data-translate="book_consultation">Book Consultation</h1>
+                </div>
+
+                <div class="consultation-content">
+                    <div class="doctors-list">
+                        <h2 data-translate="available_doctors">Available Doctors</h2>
+                        <div id="doctors-container" class="doctors-grid">
+                            <!-- Doctors will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="appointment-form" id="appointment-form" style="display: none;">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3 data-translate="select_time">Select Appointment Time</h3>
+                                <form id="appointment-booking-form">
+                                    <div class="form-group">
+                                        <label class="form-label" data-translate="preferred_date">Preferred Date</label>
+                                        <input type="date" class="form-control" id="appointment-date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" data-translate="preferred_time">Preferred Time</label>
+                                        <select class="form-control" id="appointment-time" required>
+                                            <option value="">Select time slot</option>
+                                            <option value="09:00">09:00 AM</option>
+                                            <option value="10:00">10:00 AM</option>
+                                            <option value="11:00">11:00 AM</option>
+                                            <option value="14:00">02:00 PM</option>
+                                            <option value="15:00">03:00 PM</option>
+                                            <option value="16:00">04:00 PM</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" data-translate="consultation_reason">Reason for Consultation</label>
+                                        <textarea class="form-control" id="consultation-reason" rows="3" placeholder="Brief description of your symptoms..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn--primary btn--full-width" data-translate="book_appointment">Book Appointment</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Health Records -->
+        <section id="health-records" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <button class="btn btn--outline" onclick="showSection('patient-dashboard')">
+                        <i class="fas fa-arrow-left"></i> <span data-translate="back">Back</span>
+                    </button>
+                    <h1 data-translate="health_records">Health Records</h1>
+                </div>
+
+                <div class="records-content">
+                    <div class="records-summary">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3 data-translate="recent_consultations">Recent Consultations</h3>
+                                <div class="consultation-list" id="consultation-history">
+                                    <!-- Consultation history will be populated -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="prescriptions">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3 data-translate="prescriptions">Prescriptions</h3>
+                                <div class="prescription-list" id="prescription-history">
+                                    <!-- Prescription history will be populated -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Medicine Checker -->
+        <section id="medicine-checker" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <button class="btn btn--outline" onclick="showSection('patient-dashboard')">
+                        <i class="fas fa-arrow-left"></i> <span data-translate="back">Back</span>
+                    </button>
+                    <h1 data-translate="medicine_checker">Medicine Availability Checker</h1>
+                </div>
+
+                <div class="medicine-search">
+                    <div class="search-form">
+                        <div class="form-group">
+                            <input type="text" class="form-control" id="medicine-search" placeholder="Search for medicines..." data-translate-placeholder="search_medicines">
+                            <button class="btn btn--primary" onclick="searchMedicine()" data-translate="search">Search</button>
+                        </div>
+                    </div>
+
+                    <div class="medicine-results" id="medicine-results">
+                        <!-- Search results will be populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Symptom Checker -->
+        <section id="symptom-checker" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <button class="btn btn--outline" onclick="showSection('patient-dashboard')">
+                        <i class="fas fa-arrow-left"></i> <span data-translate="back">Back</span>
+                    </button>
+                    <h1 data-translate="symptom_checker">AI Symptom Checker</h1>
+                </div>
+
+                <div class="symptom-checker-content">
+                    <div class="symptom-categories">
+                        <h2 data-translate="select_category">Select Symptom Category</h2>
+                        <div class="category-grid" id="symptom-categories">
+                            <!-- Categories will be populated -->
+                        </div>
+                    </div>
+
+                    <div class="symptom-questions" id="symptom-questions" style="display: none;">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3 id="current-category"></h3>
+                                <div id="questions-container">
+                                    <!-- Questions will be populated -->
+                                </div>
+                                <div class="question-navigation">
+                                    <button class="btn btn--outline" onclick="previousQuestion()" id="prev-btn" style="display: none;">Previous</button>
+                                    <button class="btn btn--primary" onclick="nextQuestion()" id="next-btn">Next</button>
+                                    <button class="btn btn--primary" onclick="showResults()" id="results-btn" style="display: none;">Get Results</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="symptom-results" id="symptom-results" style="display: none;">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3 data-translate="analysis_results">Analysis Results</h3>
+                                <div id="results-content">
+                                    <!-- Results will be populated -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Section -->
+        <section id="emergency" class="section">
+            <div class="container">
+                <div class="emergency-content">
+                    <div class="emergency-header">
+                        <i class="fas fa-exclamation-triangle emergency-icon"></i>
+                        <h1 data-translate="emergency_services">Emergency Services</h1>
+                        <p data-translate="emergency_desc">24/7 emergency medical support for critical situations</p>
+                    </div>
+
+                    <div class="emergency-actions">
+                        <div class="emergency-card urgent">
+                            <div class="card__body">
+                                <h3 data-translate="immediate_consultation">Immediate Consultation</h3>
+                                <p data-translate="immediate_consultation_desc">Connect with on-duty doctor right now</p>
+                                <button class="btn btn--primary btn--full-width emergency-btn" onclick="initiateEmergencyCall()">
+                                    <i class="fas fa-phone"></i>
+                                    <span data-translate="call_now">Call Now</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="emergency-card">
+                            <div class="card__body">
+                                <h3 data-translate="nabha_hospital">Nabha Civil Hospital</h3>
+                                <p data-translate="hospital_contact">Direct contact to hospital</p>
+                                <div class="contact-info">
+                                    <p><i class="fas fa-phone"></i> +91-1765-222-333</p>
+                                    <p><i class="fas fa-ambulance"></i> Ambulance: 108</p>
+                                </div>
+                                <button class="btn btn--outline btn--full-width" onclick="callHospital()">
+                                    <span data-translate="contact_hospital">Contact Hospital</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctor Login -->
+        <section id="doctor-auth" class="section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2 data-translate="doctor_login">Doctor Login</h2>
+                            <form id="doctor-login-form">
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="doctor_id">Doctor ID</label>
+                                    <input type="text" class="form-control" id="doctor-id" placeholder="DOC001" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="password">Password</label>
+                                    <input type="password" class="form-control" id="doctor-password" required>
+                                </div>
+                                <button type="submit" class="btn btn--primary btn--full-width" data-translate="login">Login</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctor Dashboard -->
+        <section id="doctor-dashboard" class="section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1 data-translate="doctor_dashboard">Doctor Dashboard</h1>
+                    <div class="user-info">
+                        <span data-translate="welcome_dr">Welcome, Dr. </span><span id="doctor-name">Rajesh Kumar</span>
+                        <button class="btn btn--sm btn--outline" onclick="logout()" data-translate="logout">Logout</button>
+                    </div>
+                </div>
+
+                <div class="doctor-dashboard-content">
+                    <div class="appointments-today">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3 data-translate="todays_appointments">Today's Appointments</h3>
+                                <div id="doctor-appointments">
+                                    <!-- Appointments will be populated -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consultation-interface" id="video-consultation" style="display: none;">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3 data-translate="video_consultation">Video Consultation</h3>
+                                <div class="video-interface">
+                                    <div class="video-placeholder">
+                                        <i class="fas fa-video"></i>
+                                        <p data-translate="video_connected">Video consultation in progress...</p>
+                                    </div>
+                                    <div class="consultation-controls">
+                                        <button class="btn btn--outline" onclick="endConsultation()">
+                                            <i class="fas fa-phone-slash"></i>
+                                            <span data-translate="end_call">End Call</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p data-translate="loading">Loading...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
